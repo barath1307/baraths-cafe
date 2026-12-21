@@ -1,4 +1,5 @@
     <?php
+    ob_start();
     require_once 'includes/functions.php';
 
     if (session_status() === PHP_SESSION_NONE) {
