@@ -355,7 +355,7 @@ require 'includes/header.php';
         <div class="dash-panel">
             <div class="dash-panel-head">
                 <h2>Recent Reservations</h2>
-                <a href="my-bookings.php">View all →</a>
+                <a href="my-reservations.php">View all →</a>
             </div>
             <?php if (empty($recentReservations)): ?>
                 <div class="empty-state">No table reservations yet. Book a table for your next visit!</div>
@@ -390,14 +390,14 @@ require 'includes/header.php';
 
     <!-- Quick Action Cards -->
     <div class="quick-grid">
-        <a href="profile.php" class="quick-card">
+        <a href="account.php" class="quick-card">
             <div>
                 <h3>My Profile</h3>
                 <p>View and update your personal details and contact information.</p>
             </div>
             <span>Manage Profile →</span>
         </a>
-        <a href="my-bookings.php" class="quick-card">
+        <a href="my-reservations.php" class="quick-card">
             <div>
                 <h3>My Reservations</h3>
                 <p>Check your upcoming table bookings and reservation status.</p>
