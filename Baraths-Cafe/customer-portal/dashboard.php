@@ -38,9 +38,9 @@ $recentOrdersStmt = $pdo->prepare("
 $recentOrdersStmt->execute([$userId]);
 $recentOrders = $recentOrdersStmt->fetchAll();
 
-// Recent Reservations
+// Recent Reservations (exact Aiven columns: booking_date, booking_time, guests, status)
 $recentResStmt = $pdo->prepare("
-    SELECT id, reservation_date, reservation_time, guests, status
+    SELECT id, booking_date, booking_time, guests, status
     FROM reservations
     WHERE user_id = ?
     ORDER BY id DESC
@@ -375,8 +375,8 @@ require 'includes/header.php';
                                 $rst = strtolower($res['status'] ?? 'pending');
                             ?>
                             <tr>
-                                <td><?= e($res['reservation_date']) ?></td>
-                                <td><?= e($res['reservation_time']) ?></td>
+                                <td><?= e($res['booking_date']) ?></td>
+                                <td><?= e($res['booking_time']) ?></td>
                                 <td><?= (int)$res['guests'] ?></td>
                                 <td><span class="status-pill <?= e($rst) ?>"><?= e($res['status'] ?? 'Pending') ?></span></td>
                             </tr>
